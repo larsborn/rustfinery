@@ -34,6 +34,20 @@ both can be mixed in one shell pipeline:
 emit data | rf chop 4 [| hex -R | rf sep ]   # emit and hex from Python, chop and sep from Rust
 ```
 
+To get the units as plain commands (`b64`, `emit`, `pad`, …) rather than `rf <unit>`, install one
+launcher per unit into a directory on your `PATH`:
+
+```sh
+rf --install ~/bin            # one launcher per unit, named like the unit (b64, emit, pad, …)
+rf --install ~/bin r.         # optional prefix, e.g. r.b64, to sit beside the Python scripts
+```
+
+Each launcher is a hard link to the `rf` binary (a copy where hard links are not possible) and
+dispatches on the name it is called as, so `b64 -R < file` is exactly `rf b64 -R < file`. Re-run
+`rf --install` after rebuilding to refresh them. Without a prefix the names collide with refinery's
+own Python console scripts if those are also on `PATH`; the `PATH` order decides which wins, so use
+a prefix (or a dedicated directory) if you want both.
+
 ## How it is tested
 
 Nothing here is tested against expectations that were written by hand or derived from the Rust
