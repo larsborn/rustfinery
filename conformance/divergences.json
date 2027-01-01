@@ -333,7 +333,6 @@
   "xf4c4f96a068": "machine-dependent: run starts cmd.exe and other programs of this Windows installation; output, localised error text and pipe chunking differ elsewhere",
   "xf5a91df9437": "roundtrip: deflate output is not canonical",
   "xf5ad7fa3132": "machine-dependent: run starts cmd.exe and other programs of this Windows installation; output, localised error text and pipe chunking differ elsewhere",
-  "xf723d843519": "needs the johab codec, which is not ported",
   "xf7e437d17ea": "the Python unit crashes on empty input (ctypes from_buffer on an empty bytearray), see bugs/disasm.md (1)",
   "xf8fa29779c1": "non-deterministic: the reference replaces an unknown XML entity with a random UUID",
   "xf91878b86bf": "roundtrip: deflate output is not canonical",

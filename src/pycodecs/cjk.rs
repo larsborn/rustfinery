@@ -1,5 +1,5 @@
 //! The multi-byte codecs of CPython's `cjkcodecs` package (`Modules/cjkcodecs`): `cp932`,
-//! `shift_jis`, `gb2312` and `iso2022_jp`, with the error handling of `multibytecodec.c`.
+//! `shift_jis`, `gb2312`, `johab` and `iso2022_jp`, with the error handling of `multibytecodec.c`.
 //!
 //! The mapping tables are generated from the reference interpreter by
 //! `conformance/tools/codecs_tables.py`, which also documents the format of `cjk.bin`. The
@@ -28,6 +28,7 @@ pub enum Cjk {
     ShiftJis,
     Iso2022Jp,
     Gb2312,
+    Johab,
 }
 
 impl Cjk {
@@ -39,6 +40,7 @@ impl Cjk {
             Cjk::ShiftJis => "shift_jis",
             Cjk::Iso2022Jp => "iso2022_jp",
             Cjk::Gb2312 => "gb2312",
+            Cjk::Johab => "johab",
         }
     }
 
@@ -48,6 +50,7 @@ impl Cjk {
             "shift_jis" => Cjk::ShiftJis,
             "iso2022_jp" => Cjk::Iso2022Jp,
             "gb2312" => Cjk::Gb2312,
+            "johab" => Cjk::Johab,
             _ => return None,
         })
     }

@@ -178,6 +178,7 @@ codec_test!(cp932, "codecs_cjk_cp932.jsonl");
 codec_test!(shift_jis, "codecs_cjk_shift_jis.jsonl");
 codec_test!(iso2022_jp, "codecs_cjk_iso2022_jp.jsonl");
 codec_test!(gb2312, "codecs_cjk_gb2312.jsonl");
+codec_test!(johab, "codecs_cjk_johab.jsonl");
 codec_test!(utf7, "codecs_cjk_utf7.jsonl");
 
 /// `codecs.lookup` for the codecs of `pycodecs` and for the single-byte code pages.
@@ -191,7 +192,7 @@ fn lookup() {
             let name = entry[0].as_str().unwrap();
             let canonical = entry[1].as_str();
             let charmap = entry[2].as_bool().unwrap();
-            let want = canonical.filter(|c| ["cp932", "shift_jis", "iso2022_jp", "gb2312", "utf-7"].contains(c));
+            let want = canonical.filter(|c| ["cp932", "shift_jis", "iso2022_jp", "gb2312", "johab", "utf-7"].contains(c));
             let got = pycodecs::lookup(name).map(|c| c.name());
             if got != want {
                 failures.push(format!("lookup({:?}): want {:?}, got {:?}", name, want, got));

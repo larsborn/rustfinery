@@ -6,7 +6,7 @@
 //! with the feature `encoding` (the same is done by `crate::ole::text`). The multi-byte code
 //! pages use the tables of `crate::scripts::base::pystr`: `gbk` (cp936) and `uhc` (cp949) are
 //! exact; cp932 and cp950 are decoded with the tables of `shift_jis` and `big5`, which differ
-//! from them in a few extensions, and `johab` (cp1361) is not available.
+//! from them in a few extensions. `johab` (cp1361) is decoded with `crate::pycodecs`.
 
 #[allow(dead_code)]
 #[path = "../../units/encoding/charmaps.rs"]
@@ -74,6 +74,12 @@ pub fn decode(data: &[u8], codec: &str) -> Result<String, DecodeError> {
         // deviation: cp932 and cp950 extend these tables
         "cp932" => return pystr::decode(data, "shift_jis", pystr::Errors::Strict).map_err(|e| DecodeError::Invalid(e.to_string())),
         "cp950" => return pystr::decode(data, "big5", pystr::Errors::Strict).map_err(|e| DecodeError::Invalid(e.to_string())),
+        "johab" | "cp1361" | "ms1361" => {
+            let codec = crate::pycodecs::Codec::Cjk(crate::pycodecs::cjk::Cjk::Johab);
+            return crate::pycodecs::decode(codec, data, crate::pycodecs::Handler::Strict)
+                .map(|text| text.iter().map(|&c| char::from_u32(c).unwrap()).collect())
+                .map_err(|e| DecodeError::Invalid(e.to_string()));
+        }
         _ => {}
     }
     let canonical = canonical(codec).ok_or_else(|| DecodeError::Unavailable(codec.to_string()))?;

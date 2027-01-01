@@ -193,6 +193,12 @@ pub fn decode_text(data: &[u8], encoding: &str) -> Option<String> {
         "cp936" | "ms936" | "gb2312" => pystr::decode(data, "gbk", Errors::Strict).ok(),
         "cp949" | "ms949" | "uhc" => pystr::decode(data, "uhc", Errors::Strict).ok(),
         "cp950" | "ms950" => pystr::decode(data, "big5", Errors::Strict).ok(),
+        "johab" | "cp1361" | "ms1361" => {
+            let codec = crate::pycodecs::Codec::Cjk(crate::pycodecs::cjk::Cjk::Johab);
+            crate::pycodecs::decode(codec, data, crate::pycodecs::Handler::Strict)
+                .ok()
+                .map(|text| text.iter().map(|&c| char::from_u32(c).unwrap()).collect())
+        }
         other => pystr::decode(data, other, Errors::Strict).ok(),
     }
 }

@@ -39,7 +39,7 @@ TARGET = ROOT / 'src' / 'pycodecs' / 'cjk.bin'
 ALIASES = ROOT / 'src' / 'pycodecs' / 'aliases.rs'
 
 # The modules of `encodings` whose codecs `src/pycodecs` implements.
-MODULES = ['cp932', 'shift_jis', 'iso2022_jp', 'gb2312', 'utf_7']
+MODULES = ['cp932', 'shift_jis', 'iso2022_jp', 'gb2312', 'johab', 'utf_7']
 
 # name, kind, base
 CODECS = [
@@ -47,6 +47,7 @@ CODECS = [
     ('shift_jis', 0, 'cp932'),
     ('iso2022_jp', 1, 'shift_jis'),
     ('gb2312', 0, None),
+    ('johab', 0, None),
 ]
 
 LEAD = 0xFFFE

@@ -4,6 +4,7 @@
 pub static ALIASES: &[(&str, &str, bool)] = &[
     ("932", "cp932", true),
     ("chinese", "gb2312", true),
+    ("cp1361", "johab", true),
     ("cp932", "cp932", false),
     ("csiso2022jp", "iso2022_jp", true),
     ("csiso58gb231280", "gb2312", true),
@@ -18,6 +19,8 @@ pub static ALIASES: &[(&str, &str, bool)] = &[
     ("iso2022jp", "iso2022_jp", true),
     ("iso_2022_jp", "iso2022_jp", true),
     ("iso_ir_58", "gb2312", true),
+    ("johab", "johab", false),
+    ("ms1361", "johab", true),
     ("ms932", "cp932", true),
     ("ms_kanji", "cp932", true),
     ("mskanji", "cp932", true),

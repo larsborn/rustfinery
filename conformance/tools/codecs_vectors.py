@@ -50,7 +50,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / 'conformance' / 'core'
 
-CODECS = ['cp932', 'shift_jis', 'iso2022_jp', 'gb2312', 'utf-7']
+CODECS = ['cp932', 'shift_jis', 'iso2022_jp', 'gb2312', 'johab', 'utf-7']
 HANDLERS = ['strict', 'ignore', 'replace', 'backslashreplace', 'xmlcharrefreplace', 'surrogateescape']
 BATCH = 256
 
