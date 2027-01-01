@@ -1,0 +1,47 @@
+//! A port of `refinery.lib.scripts.js.deobfuscation`; the pipeline of its `__init__.py` is in
+//! [`pipeline`]. Module ownership: `temp/djs/PLAN.md`.
+
+pub mod admission;
+pub mod antidbg;
+pub mod argwrap;
+pub mod audit;
+pub mod b91strings;
+pub mod bodies;
+pub mod cff;
+pub mod chosennames;
+pub mod constants;
+pub mod deadcode;
+pub mod debugtrap;
+pub mod dispatcher;
+pub mod evaluator;
+pub mod flatfunctions;
+pub mod globalfinder;
+pub mod helpers;
+pub mod iifeaccessor;
+pub mod interpreter;
+pub mod lzstrings;
+pub mod modulemap;
+pub mod nameproxy;
+pub mod namespaces;
+pub mod objectfold;
+pub mod paramcopy;
+pub mod parameters;
+pub mod passrecords;
+pub mod pipeline;
+pub mod protospelling;
+pub mod reflection;
+pub mod restunpack;
+pub mod scramble;
+pub mod selfchecks;
+pub mod sequences;
+pub mod simplify;
+pub mod singleuse;
+pub mod strict_divergence;
+pub mod stringarray;
+pub mod templates;
+pub mod unitpass;
+pub mod unpassed;
+pub mod unshuffle;
+pub mod unused;
+pub mod wordcodes;
+pub mod wrappers;

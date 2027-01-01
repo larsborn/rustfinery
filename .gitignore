@@ -1,0 +1,8 @@
+/target
+/oracle/.venv
+__pycache__/
+*.pyc
+/temp
+# Differential test vectors (multi-GB, regenerable from the reference via conformance/tools/).
+/conformance/vectors
+/conformance/core

@@ -1,0 +1,61 @@
+//! Units of the group `crypto.cipher`.
+
+pub mod blocks;
+pub mod core;
+pub mod formats;
+pub mod latin;
+pub mod pycrypto;
+pub mod rsa;
+pub mod simple;
+pub mod stream;
+pub mod streams;
+pub mod util;
+pub mod xxtea;
+
+crate::units::unit_entries! {
+    "aes" => core::BlockUnit<pycrypto::Aes>,
+    "aria" => core::BlockUnit<blocks::Aria>,
+    "blabla" => stream::StreamUnit<latin::BlaBla>,
+    "blowfish" => core::BlockUnit<pycrypto::Blowfish>,
+    "camellia" => core::BlockUnit<blocks::Camellia>,
+    "cast" => core::BlockUnit<pycrypto::Cast>,
+    "chacha" => stream::StreamUnit<latin::ChaCha>,
+    "chacha20" => latin::ChaCha20,
+    "chacha20poly1305" => latin::ChaCha20Poly1305,
+    "chaskey" => core::BlockUnit<blocks::Chaskey>,
+    "codebook" => simple::Codebook,
+    "des" => core::BlockUnit<pycrypto::Des>,
+    "des3" => core::BlockUnit<pycrypto::Des3>,
+    "fernet" => formats::Fernet,
+    "gost" => core::BlockUnit<blocks::Gost>,
+    "hc128" => stream::StreamUnit<streams::Hc128>,
+    "hc256" => stream::StreamUnit<streams::Hc256>,
+    "isaac" => stream::StreamUnit<streams::Isaac>,
+    "rabbit" => stream::StreamUnit<streams::Rabbit>,
+    "rc2" => core::BlockUnit<pycrypto::Rc2>,
+    "rc4" => streams::Rc4,
+    "rc4mod" => stream::StreamUnit<streams::Rc4Mod>,
+    "rc5" => core::BlockUnit<blocks::Rc5>,
+    "rc6" => core::BlockUnit<blocks::Rc6>,
+    "rijndael" => core::BlockUnit<blocks::Rijndael>,
+    "rncrypt" => formats::RnCrypt,
+    "rot" => simple::Rot,
+    "rsa" => rsa::Rsa,
+    "rsakey" => rsa::RsaKey,
+    "salsa" => stream::StreamUnit<latin::Salsa>,
+    "salsa20" => latin::Salsa20,
+    "seal" => stream::StreamUnit<streams::Seal>,
+    "secstr" => formats::SecStr,
+    "serpent" => core::BlockUnit<blocks::Serpent>,
+    "simon" => core::BlockUnit<blocks::Simon>,
+    "sm4" => core::BlockUnit<blocks::Sm4>,
+    "sosemanuk" => stream::StreamUnit<streams::Sosemanuk>,
+    "speck" => core::BlockUnit<blocks::Speck>,
+    "tea" => core::BlockUnit<blocks::Tea>,
+    "twofish" => core::BlockUnit<blocks::Twofish>,
+    "vigenere" => simple::Vigenere,
+    "xchacha" => stream::StreamUnit<latin::XChaCha>,
+    "xsalsa" => stream::StreamUnit<latin::XSalsa>,
+    "xtea" => core::BlockUnit<blocks::Xtea>,
+    "xxtea" => xxtea::Xxtea,
+}

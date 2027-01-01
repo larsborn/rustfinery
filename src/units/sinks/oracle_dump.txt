@@ -1,0 +1,70 @@
+dump temp/sinks/work/out.bin	576166666c6573			out.bin=576166666c6573
+dump temp/sinks/work/foo/bar/out.bin	576166666c6573			foo/bar/out.bin=576166666c6573
+dump -t temp/sinks/work/out.bin	576166666c6573	576166666c6573		out.bin=576166666c6573
+dump temp/sinks/work/out.bin | pf [{}]	576166666c6573	5b5d		out.bin=576166666c6573
+emit coca cola code [| dump temp/sinks/work/a temp/sinks/work/b temp/sinks/work/c ]	78			a=636f6361;b=636f6c61;c=636f6465
+emit coca cola code [| dump temp/sinks/work/a temp/sinks/work/b ]	78	636f6465		a=636f6361;b=636f6c61
+emit coca cola code [| dump -t temp/sinks/work/a temp/sinks/work/b ]	78	636f6361636f6c61636f6465		a=636f6361;b=636f6c61
+emit coca cola code [| dump temp/sinks/work/a ]	78	636f6c61636f6465		a=636f6361
+emit coca cola code [| dump temp/sinks/work/a temp/sinks/work/a ]	78	636f6465		a=636f6c61
+emit coca cola code | dump temp/sinks/work/a	78			a=636f63610a636f6c610a636f6465
+emit coca cola code | dump temp/sinks/work/a temp/sinks/work/b	78			a=636f63610a636f6c610a636f6465
+emit coca cola [| dump temp/sinks/work/a temp/sinks/work/b temp/sinks/work/c ]	78			a=636f6361;b=636f6c61
+emit coca cola code [| dump temp/sinks/work/f{index} ]	78			f0=636f6361;f1=636f6c61;f2=636f6465
+emit coca cola code [| dump temp/sinks/work/f{index}.{size} ]	78			f0.4=636f6361;f1.4=636f6c61;f2.4=636f6465
+emit coca cola code [| dump temp/sinks/work/{crc32}.bin ]	78			3f396246.bin=636f6361;77153098.bin=636f6465;b8a17e89.bin=636f6c61
+emit coca cola code [| dump temp/sinks/work/{md5}/{sha1} ]	78			12abfb4e81a7c23ce7a923c0e71819fd/af94c74c2fcadc4ef4a9dc3eb87f24e800e5fc6d=636f6361;a1e05ee2564dbf16b04f09a23d482d06/7ff2f15b823924892a46e9d19aa1a569f6070f2b=636f6c61;c13367945d5d4c91047b3b50234aa7ab/e6fb06210fafc02fd7479ddbed2d042cc3a5155e=636f6465
+emit coca cola code [| dump temp/sinks/work/{sha256}.bin ]	78			42be22c266603b34e0931de4d85a66ac830546d63afbb777a1a623e8e376ae35.bin=636f6c61;5694d08a2e53ffcae0c3103e5ad6f6076abd960eb1f8a56577040bc1028f702b.bin=636f6465;6116c93bf51548a6e31eac22088302b789714fe03dc5ec378bcb02479d637c4e.bin=636f6361
+emit coca cola code [| dump temp/sinks/work/{index:02d}.bin ]	78			00.bin=636f6361;01.bin=636f6c61;02.bin=636f6465
+emit coca cola code [| dump temp/sinks/work/{index!p:02d}.bin ]	78			00.bin=636f6361;01.bin=636f6c61;02.bin=636f6465
+emit coca cola code [| dump temp/sinks/work/F{[5,7,9][index]} ]	78			F5=636f6361;F7=636f6c61;F9=636f6465
+emit coca cola code [| dump temp/sinks/work/x{index} temp/sinks/work/y{index} ]	78			x0=636f6361;x2=636f6465;y1=636f6c61
+emit coca cola code [| dump temp/sinks/work/x{index} temp/sinks/work/fixed ]	78			fixed=636f6c61;x0=636f6361;x2=636f6465
+emit coca cola code [| dump temp/sinks/work/fixed temp/sinks/work/x{index} ]	78			fixed=636f6465;x1=636f6c61
+emit coca cola code [| dump -p temp/sinks/work/x{index} ]	78	636f6c61636f6465		x0=636f6361
+emit coca cola code [| dump -p temp/sinks/work/x{index} temp/sinks/work/y{index} ]	78	636f6465		x0=636f6361;y1=636f6c61
+emit coca cola code [| dump -p temp/sinks/work/plain ]	78	636f6c61636f6465		plain=636f6361
+emit coca cola code [| put name n | dump temp/sinks/work/{name}{index} ]	78			n0=636f6361;n1=636f6c61;n2=636f6465
+emit coca cola code [| put path sub/dir/item.txt | dump temp/sinks/work/{path} ]	78			sub/dir/item.txt=636f6465
+emit coca cola code [| put path sub/dir/item | dump temp/sinks/work/{path}.{index} ]	78			sub/dir/item.0=636f6361;sub/dir/item.1=636f6c61;sub/dir/item.2=636f6465
+emit coca cola code [| dump temp/sinks/work/{} ]	78	636f6c61636f6465		{}=636f6361
+emit coca cola code [| dump temp/sinks/work/{nothere} ]	78			
+emit coca cola code [| dump -L temp/sinks/work/{nothere}{index} ]	78			{nothere}0=636f6361;{nothere}1=636f6c61;{nothere}2=636f6465
+emit coca cola code [| dump temp/sinks/work/{{index}} ]	78	636f6c61636f6465		{{index}}=636f6361
+emit coca cola code [| dump temp/sinks/work/{{{index}}} ]	78			{0}=636f6361;{1}=636f6c61;{2}=636f6465
+emit coca cola code [| dump temp/sinks/work/{_} ]	78	636f6c61636f6465		{_}=636f6361
+emit coca cola code [| dump temp/sinks/work/a}b ]	78	636f6c61636f6465		a}b=636f6361
+emit coca cola code [| dump temp/sinks/work/a{b ]	78	636f6c61636f6465		a{b=636f6361
+emit coca cola code [| dump temp/sinks/work/{index}{ ]	78			
+emit coca cola code [| dump temp/sinks/work/{index:02d ]	78	636f6c61636f6465		{index=
+emit coca cola code [| dump -L temp/sinks/work/{index:02d ]	78	636f6c61636f6465		{index=
+emit coca cola code [| scope 1 | dump temp/sinks/work/s{index} ]	78	636f6361636f6465		s1=636f6c61
+emit coca cola code [| scope 0 2 | dump temp/sinks/work/a temp/sinks/work/b ]	78	636f6c61		a=636f6361;b=636f6465
+emit coca cola code [| scope 0 2 | dump temp/sinks/work/a ]	78	636f6c61636f6465		a=636f6361
+emit coca cola [| rep 2 [| dump temp/sinks/work/r{index} ]]	78			r0=636f6c61;r1=636f6c61
+emit coca cola [| rep 2 [| dump temp/sinks/work/a temp/sinks/work/b ]| dump temp/sinks/work/outer{index} ]	78			a=636f6c61;b=636f6c61
+emit coca cola [| rex . [| dump temp/sinks/work/c{index} ]]	78			c0=63;c1=6f;c2=6c;c3=61
+emit coca cola code [| dump -s temp/sinks/work/stream ]	78			stream=636f6361636f6c61636f6465
+emit coca cola code [| dump -s -t temp/sinks/work/stream ]	78	636f6361636f6c61636f6465		stream=636f6361636f6c61636f6465
+emit coca cola code [| dump -s temp/sinks/work/stream{index} ]	78			stream0=636f6361636f6c61636f6465
+emit coca cola code [| dump -s temp/sinks/work/a temp/sinks/work/b ]	78	E		
+emit coca cola [| rep 2 [| dump -s temp/sinks/work/stream ]]	78			stream=636f6361636f6361636f6c61636f6c61
+emit coca cola code | dump -s temp/sinks/work/stream	78			stream=636f63610a636f6c610a636f6465
+emit A B [| dump temp/sinks/work/A temp/sinks/work/A/B ]	78			A=41;A.0/B=42
+emit A B [| dump temp/sinks/work/A temp/sinks/work/A/B -f ]	78			A/B=42
+emit A B C [| dump temp/sinks/work/A temp/sinks/work/A/B temp/sinks/work/A/C ]	78			A=41;A.0/B=42;A.0/C=43
+emit A B C [| dump temp/sinks/work/A.txt temp/sinks/work/A.txt/B temp/sinks/work/A.txt/C ]	78			A.txt=41;A/B=42;A/C=43
+emit A B C [| dump temp/sinks/work/A temp/sinks/work/A.0 temp/sinks/work/A/C ]	78			A=41;A.0=42;A.1/C=43
+emit A B C [| dump temp/sinks/work/A temp/sinks/work/A/B/C temp/sinks/work/A/B ]	78			A=41;A.0/B/C=42
+emit A B C [| dump temp/sinks/work/d/x temp/sinks/work/d temp/sinks/work/d/y ]	78			d/x=41;d/y=43
+emit coca cola code [| put path s:temp/sinks/work/p/item | d2p ]	78			p/item=636f6465
+emit coca cola code [| put path s:temp/sinks/work/p/item{index} | d2p ]	78			p/item{index}=636f6465
+emit coca cola code [| put path s:temp/sinks/work/p/item | d2p -t ]	78	636f6361636f6c61636f6465		p/item=636f6465
+emit coca cola code [| put path s:temp/sinks/work/p/item | d2p -s ]	78			p/item=636f6361636f6c61636f6465
+emit coca cola code [| d2p ]	78			
+emit coca cola code [| dumprel temp/sinks/work/rel{index} ]	78			rel0=636f6361;rel1=636f6c61;rel2=636f6465
+emit coca cola code [| dumprel temp/sinks/work/rel/a temp/sinks/work/rel/b ]	78	636f6465		rel/a=636f6361;rel/b=636f6c61
+emit coca cola code [| dumprel -t temp/sinks/work/rel/a ]	78	636f6361636f6c61636f6465		rel/a=636f6361
+emit coca cola code [| dumprel temp/sinks/work/sub/../up{index} ]	78			up0=636f6361;up1=636f6c61;up2=636f6465
+emit coca cola code [| dumprel /temp/sinks/work/absolute{index} ]	78			
+emit coca cola code [| dumprel -s temp/sinks/work/rel/stream ]	78			rel/stream=636f6361636f6c61636f6465

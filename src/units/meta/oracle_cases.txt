@@ -1,0 +1,288 @@
+emit abc de [| cm ]	78	616263|size=i3;6465|size=i2
+emit abc de [| cm -A ]	78	616263|crc32=b3335323434316332,md5=b3930303135303938336364323466623064363936336637643238653137663732,sha1=b61393939336533363437303638313661626133653235373137383530633236633963643064383964,sha256=b62613738313662663866303163666561343134313430646535646165323232336230303336316133393631373761396362343130666636316632303031356164;6465|crc32=b3764393032393862,md5=b3566303266303838393330316664376265316163393732633131626633653764,sha1=b36303063636431623731353639323332643031643131306263363365393036626561623034643863,sha256=b39353961343564343465366663663538333631656430303436383135353666653530313239663231303965383137646563303938633030633965356432353738
+emit abc aaaa [| cm -E -C ]	78	616263|entropy=f0.1981203125901445,ic=f0.0;61616161|entropy=f0.0,ic=f1.0
+emit abc de [| put x 1 | cm -r md5 ]	78	616263|md5=b3930303135303938336364323466623064363936336637643238653137663732;6465|md5=b3566303266303838393330316664376265316163393732633131626633653764
+emit abc de [| put x 1 | cm -r ]	78	616263|;6465|
+emit abc [| put x 5 | cm x sha512 ]	78	616263|sha512=b6464616633356131393336313761626163633431373334396165323034313331313265366661346538396139376561323061396565656536346235356433396132313932393932613237346663316138333662613363323361336665656262643435346434343233363433636538306532613961633934666135346361343966,x=i5
+emit abc [| cm nope ]	78	
+emit abc de fgh [| scope 1 | cm -3 ]	78	616263|;6465|crc32=b3764393032393862;666768|
+emit HELLO WORLD HI [| cm -S ]	78	48454c4c4f|size=i5;574f524c44|size=i5;4849|size=i2
+emit AAAA ABCD [| cm -E | max entropy ]	78	41424344|entropy=f0.25
+emit HELLO [| cm -5 ]	78	48454c4c4f|md5=b6562363165656164393065336238393963366263626532376163353831363630
+emit a b a c b [| dedup ]	78	61|;62|;63|
+emit a b a c b [| dedup -c ]	78	61|count=i2;62|count=i2;63|count=i1
+emit aa b cc d [| dedup size ]	78	6161|;62|
+emit aa b cc d [| dedup -c size ]	78	6161|count=i2;62|count=i2
+emit a b a c a [| scope 2: | dedup ]	78	61|;62|;61|;63|
+emit a b a c a [| scope 2: | dedup -c ]	78	61|;62|;61|count=i2;63|count=i1
+emit a b c [| dedup index*0 ]	78	61|
+emit a b c [| dedup nope ]	78	
+emit FOO BAR BAZ BAMPF [| dedup size ]	78	464f4f|;42414d5046|
+emit a b a [| put k 1 | dedup -c k ]	78	61|count=i3,k=i1
+emit foo [| put baz bar | eat baz ]	78	626172|
+emit foo [| put baz bar [| eat baz ]| eat baz ]	78	626172|
+emit foo [| put k 10 | eat k ]	78	3130|
+emit foo [| put k btoi[1]:test | eat k ]	78	74657374|
+emit foo [| put k 1.5 | eat k ]	78	|
+emit foo [| eat nope ]	78	
+emit foo [| put k [1,2,300] | eat k ]	78	|
+emit foo [| put k [102,111] | eat k ]	78	666f|
+emit A B C D E F G H I J K [| group 3 []| sep - ]	78	414243|;2d|;444546|;2d|;474849|;2d|;4a4b|
+emit a b c d e [| group 2 [| sep - ]| sep , ]	78	612d62|;2c|;632d64|;2c|;65|
+emit a b c d e [| put k index | group 3 ]	78	61|k=i0;62|k=i1;63|k=i2;64|k=i3;65|k=i4
+emit a b c d e [| put k index | group 2 [| pick 1 ]]	78	62|k=i1;64|k=i3
+emit A B C D [| scope -n 1 | group 2 [| sep - ]| sep , ]	78	42|;2c|;412d43|;2c|;44|
+emit a b c d e [| scope 0 2 4 | group 2 [| sep - ]| sep , ]	78	62|;2c|;612d63|;2c|;64|;2c|;65|
+emit A B C D [| put q c::1 | group 2 [| put q test | pick 0 ]]	78	41|q=b74657374;43|q=b74657374
+emit a b c [| group 1 ]	78	61|;62|;63|
+emit a b c [| group 5 ]	78	61|;62|;63|
+emit a b c | group 2	78	610a620a63|
+emit FOO BAR BAZ [| put k c:0 | groupby k [| sep - ]| sep : ]	78	464f4f|k=b46;3a|k=b46;4241522d42415a|k=b42
+emit aa b cc d eee [| put n size | groupby n [| sep - ]| sep , ]	78	61612d6363|n=i2;2c|n=i2;622d64|n=i1;2c|n=i1;656565|n=i3
+emit aa b [| groupby n ]	78	6161|;62|
+emit aa b cc d [| put n size | scope 1: | groupby n [| sep - ]| sep , ]	78	6161|n=i2;2c|n=i2;622d64|n=i1;2c|n=i1;6363|n=i2
+emit aa b cc [| put n size | groupby n ]	78	6161|n=i2;6363|n=i2;62|n=i1
+emit a bb ccc [| iff size > 1 ]	78	6262|;636363|
+emit a bb ccc [| iff size -ge 2 ]	78	6262|;636363|
+emit a bb ccc [| iff -r size -lt 2 | sep , ]	78	61|;2c|;6262|;2c|;636363|
+emit a bb ccc [| iff -R size -eq 1 ]	78	6262|;636363|
+emit a bb ccc [| iff -R -r size -eq 1 | sep , ]	78	61|;2c|;6262|;2c|;636363|
+emit Tim Ada Jake Elisabeth James Meredith [| iff size -gt 3 | sep ]	78	4a616b65|;0a|;456c69736162657468|;0a|;4a616d6573|;0a|;4d65726564697468|
+emit a b c c d [| put x | iff x -eq c | p1 ]	78	63|x=b63
+emit a b c d c [| put x | iff x -eq c -r | scope ]	78	61|x=b61;62|x=b62;63|x=b63;64|x=b64;63|x=b63
+emit foo bar [| put x foo | iff x -ne foo ]	78	
+emit abcd xyz [| put x bc | iff x -in c:: ]	78	61626364|x=b6263
+emit abcd xyz [| put x bc | iff c:: -ct var:x ]	78	61626364|x=b6263
+emit abcd xyz [| iff size -ct 3 ]	78	T
+emit abcd xyz [| iff size -in [3,5] ]	78	78797a|
+emit abcd xyz [| iff nope ]	78	
+emit abcd xyz [| iff size/8 -lt 0.4 ]	78	78797a|
+emit abcd xyz | iff size -eq 7	78	
+emit abcd xyz | iff size -eq 8	78	616263640a78797a|
+emit abcd xyz | iff -r size -eq 8	78	616263640a78797a|
+emit a bb ccc dddd [| iffc 2:3 ]	78	6262|;636363|
+emit a bb ccc dddd [| iffc 1 4 ]	78	61|;64646464|
+emit a bb ccc dddd [| iffc -R 2: ]	78	61|
+emit a bb ccc dddd [| iffc ::2 ]	78	6262|;64646464|
+emit a bb ccc dddd [| iffc 1::2 ]	78	61|;636363|
+emit a bb ccc dddd [| iffc -r :2 | sep , ]	78	61|;2c|;6262|;2c|;636363|;2c|;64646464|
+emit Hello World [| iffs -i WORLD ]	78	576f726c64|
+emit Hello World [| iffs lo ]	78	48656c6c6f|
+emit Hello World [| iffs -r lo | sep , ]	78	48656c6c6f|;2c|;576f726c64|
+emit Hello World [| iffs -R lo ]	78	576f726c64|
+emit raffle WAFFLE rattle BATTLE cattle settle [| iffs -i bat ]	78	424154544c45|
+emit foo bar baz [| jamv v{index} ]	78	|v0=b666f6f,v1=b626172,v2=b62617a
+emit foo bar [| jamv {} body ]	78	626f6479|bar=b626172,foo=b666f6f
+emit foo bar [| put k index | jamv x{k} ]	78	|x0=b666f6f,x1=b626172
+emit foo bar [| put k index | jamv x{k+1} ]	78	|k=i0,x1=b666f6f,x2=b626172
+emit foo bar baz [| scope 1: | jamv v{index} ]	78	666f6f|;|v1=b626172,v2=b62617a
+emit foo bar [| jamv same ]	78	|same=b626172
+emit foo bar [| jamv {nope} ]	78	
+emit foo barr [| jamv c{size} ]	78	|c3=b666f6f,c4=b62617272
+emit foo [| jamv T ]	78	|
+emit foo | jamv x	78	|x=b666f6f
+emit 34313431 | loop 1 h	78	34313431|
+emit 34313431 | loop 2 h	78	4141|
+emit 34313431 | loop 9 h	78	
+emit 34313431 | loop -L 9 h	78	aa|error=b53746f7070656420616674657220332073746570732c20696e63726561736520766572626f7369747920666f72206164646974696f6e616c2064657461696c732e
+emit 34313431 | loop 0 h	78	3334333133343331|
+emit 34313431 [| loop 2 h ]	78	4141|
+emit abc | loop 3 pad[-l,2,x]	78	78616263|
+emit b c a [| max ]	78	63|
+emit b c a [| min ]	78	61|
+emit bb c aaa [| max size ]	78	616161|
+emit bb c aaa [| min size ]	78	63|
+emit bb c aaa [| put k index | max k ]	78	616161|k=i2
+emit a b [| max nope ]	78	62|
+emit a b [| min nope ]	78	62|
+emit a b c [| scope 1 | max ]	78	61|;63|;62|
+emit a b c [| scope 0 2 | min ]	78	62|;61|
+emit a b c [| scope 0 | put k 5 | scope | min k ]	78	61|k=i5
+emit a b c [| scope 1: | put k 5 | scope | max k ]	78	62|k=i5
+emit a b c | max	78	610a620a63|
+emit FOO [| emit a [| put x BAR | mvg ]| put y x ]	78	61|x=b424152,y=b424152
+emit FOO [| emit a [[| put x BAR | mvg ]| emit b ]| put y x ]	78	62|y=b78
+emit FOO [| emit a [[| put x BAR | mvg -t ]| emit b ]| put y x ]	78	62|x=b424152,y=b424152
+emit FOO [| chop 1 [| put x | mvg ]| put y x ]	78	464f4f|y=b78
+emit FOO [| chop 1 [| put x BAR | mvg ]| put y x ]	78	464f4f|x=b424152,y=b424152
+emit s [| put x alpha [| emit q [| put x beta | mvg ]| emit r ]| put y x ]	78	72|x=b616c706861,y=b616c706861
+emit s [| put x alpha | put z 7 [| put w 1 | mvg w nope ]]	78	73|w=i1,x=b616c706861,z=i7
+emit s [| put x alpha [| put x beta | mvg ]]	78	73|x=b62657461
+emit abc | pad 4	78	61626300|
+emit abc | pad 4 xy	78	61626378|
+emit abcde | pad -l 4 xy	78	7879786162636465|
+emit abc | pad -a 2	78	616263|
+emit abc | pad -a 7 xy	78	61626378797879|
+emit abc | pad 0	78	
+emit abc | pad 5 ""	78	
+emit abc de [| put k 1 | pad -l 4 ]	78	00616263|k=i1;00006465|k=i1
+emit a b [| qb x y ]	78	61|;62|;78|;79|
+emit a b [| qf x y ]	78	78|;79|;61|;62|
+emit a b [| qb ]	78	61|;62|;|
+emit a b [| qf ]	78	|;61|;62|
+emit a b [| put k index | qb x | put j index ]	78	61|j=i0,k=i0;62|j=i1,k=i1;78|j=i2,k=i0
+emit a b [| put k index | qf x | put j index ]	78	78|j=i0,k=i0;61|j=i1,k=i0;62|j=i2,k=i1
+emit a b [| scope 1 | qb var:index ]	78	61|
+emit a b [| scope 1 | qf c:: ]	78	
+emit AA | push [| qb BB | pop a b ]	78	4141|a=b4141,b=b4242
+emit a | qb x	78	61|;78|
+emit a | qf x	78	78|;61|
+emit a b [| qb x [| qf y ]]	78	79|;61|;79|;62|;79|;78|
+emit 5 4 3 2 1 0 [| reduce t:var ]	78	35|
+emit 5 4 3 2 1 0 [| reduce -j 2 t:var ]	78	35|;32|;31|;30|
+emit 5 4 3 2 1 0 [| scope 0 2 3 | reduce t:var ]	78	34|;31|;30|;35|
+emit 5 4 3 2 1 0 [| reduce -t acc acc:var ]	78	35|
+emit 5 [| reduce t:var ]	78	35|
+emit 5 4 [| reduce nope:var ]	78	
+emit 5 4 3 [| put k index | reduce k:var ]	78	
+emit ab cd ef [| reduce pad[4,var:t] ]	78	65666364|
+emit FOO [| put x BAR [| put x BOO | rmv x | put y x ]| put z x ]	78	464f4f|x=b424152,z=b424152
+emit FOO [| put x BAR | put y BAZ | rmv ]	78	464f4f|
+emit FOO [| put x BAR | put y BAZ | rmv y nope ]	78	464f4f|x=b424152
+chop 1 [| put n le:c: | scan m=m+n ]	0001020304	00|m=i0,n=i0;01|m=i1,n=i1;02|m=i3,n=i2;03|m=i6,n=i3;04|m=i10,n=i4
+chop 1 [| put n le:c: | scan s=s+n p=p+1 ]	0001020304	00|n=i0,p=i1,s=i0;01|n=i1,p=i2,s=i1;02|n=i2,p=i3,s=i3;03|n=i3,p=i4,s=i6;04|n=i4,p=i5,s=i10
+chop 1 [| put m 100 | put n le:c: | scan m=m+n ]	0001020304	00|m=i100,n=i0;01|m=i101,n=i1;02|m=i103,n=i2;03|m=i106,n=i3;04|m=i110,n=i4
+emit a bb ccc [| scan t=t+size ]	78	61|t=i1;6262|t=i3;636363|t=i6
+emit a bb ccc [| scan t=c::+var:t ]	78	61|t=b633a3a2b7661723a74;6262|t=b633a3a2b7661723a74;636363|t=b633a3a2b7661723a74
+emit a bb ccc [| scope 0 2 | scan t=t+size ]	78	61|t=i1;6262|;636363|t=i4
+emit a bb ccc [| scan t=size*2 u=t+u ]	78	61|t=i2,u=i2;6262|t=i4,u=i6;636363|t=i6,u=i12
+emit a bb ccc [| scan nope ]	78	
+emit a bb ccc [| scan t=t*size ]	78	61|t=i0;6262|t=i0;636363|t=i0
+emit F2 F3 S4 S6 S5 F1 S2 S3 S1 [| scope 2:5 6: | sorted | sep - ]	78	4632|;2d|;4633|;2d|;5336|;2d|;5335|;2d|;5334|;2d|;4631|;2d|;5333|;2d|;5332|;2d|;5331|
+emit b c a [| sorted ]	78	63|;62|;61|
+emit b c a [| sorted -a ]	78	61|;62|;63|
+emit A AA B ABA C ABABABB CD EFEW A BVB [| sorted -a size ]	78	41|;41|;42|;43|;4141|;4344|;414241|;425642|;45464557|;41424142414242|
+emit A AA B ABA C ABABABB CD EFEW A BVB [| sorted size ]	78	41424142414242|;45464557|;425642|;414241|;4344|;4141|;43|;42|;41|;41|
+emit b c a [| sorted nope ]	78	
+emit b c a [| put k 2-index | sorted -a k ]	78	61|k=i0;63|k=i1;62|k=i2
+emit b c a | sorted	78	620a630a61|
+emit BAZ [| put BAR S:FOO | put FOO S:BAR | swap FOO BAR ]	78	42415a|BAR=b424152,FOO=b464f4f
+emit BAZ [| put BAR FOO | swap BAR FOO ]	78	42415a|FOO=b464f4f
+emit BAR [| put BAR FOO | swap BAR ]	78	464f4f|BAR=b424152
+emit BAR [| swap nope ]	78	|nope=b424152
+emit BAR [| swap nope other ]	78	
+emit BAR [| put k 7 | swap k ]	78	
+emit "" [| put k abc | swap k ]	78	616263|
+emit a b [| put k abc | scope 1 | swap k ]	78	61|k=b616263;616263|k=b62
+emit a | swap k	78	|k=b61
+emit HELLO WORLD [| transpose ]	78	4857|;454f|;4c52|;4c4c|;4f44|
+emit HELLO WORLD [| transpose X ]	78	4857|;454f|;4c52|;4c4c|;4f44|
+emit HELLO WORLD [| transpose | transpose ]	78	48454c4c4f|;574f524c44|
+emit BINARY REFINE RY [| transpose Y ]	78	425252|;494559|;4e4659|;414959|;524e59|;594559|
+emit BINARY REFINERY ROCKS [| transpose ]	78	425252|;49454f|;4e4643|;41494b|;524e53|;5945|;52|;59|
+emit BINARY REFINERY ROCKS [| transpose xy ]	78	425252|;49454f|;4e4643|;41494b|;524e53|;594578|;785279|;795978|
+emit AB "" CDE [| transpose ]	78	4143|;4244|;45|
+emit AB CD EF [| scope 0 2 | transpose ]	78	4344|;4145|;4246|
+emit AB CD [| put k index | transpose ]	78	4143|k=i0;4244|k=i0
+emit A B C [| urn -ks []]	78	414243|;414342|;424143|;424341|;434142|;434241|
+emit A B C [| urn [| sep - ]| sep , ]	78	412d412d41|;2c|;412d412d42|;2c|;412d412d43|;2c|;412d422d41|;2c|;412d422d42|;2c|;412d422d43|;2c|;412d432d41|;2c|;412d432d42|;2c|;412d432d43|;2c|;422d412d41|;2c|;422d412d42|;2c|;422d412d43|;2c|;422d422d41|;2c|;422d422d42|;2c|;422d422d43|;2c|;422d432d41|;2c|;422d432d42|;2c|;422d432d43|;2c|;432d412d41|;2c|;432d412d42|;2c|;432d412d43|;2c|;432d422d41|;2c|;432d422d42|;2c|;432d422d43|;2c|;432d432d41|;2c|;432d432d42|;2c|;432d432d43|
+emit A B C [| urn -k [| sep - ]| sep , ]	78	412d422d43|
+emit A B C [| urn -s [| sep - ]| sep , ]	78	412d412d41|;2c|;412d412d42|;2c|;412d412d43|;2c|;412d422d42|;2c|;412d422d43|;2c|;412d432d43|;2c|;422d422d42|;2c|;422d422d43|;2c|;422d432d43|;2c|;432d432d43|
+emit A B C [| urn -ks [| sep - ]| sep , ]	78	412d422d43|;2c|;412d432d42|;2c|;422d412d43|;2c|;422d432d41|;2c|;432d412d42|;2c|;432d422d41|
+emit A B C [| urn 1:N -k [| sep - ]| sep , ]	78	41|;2c|;42|;2c|;43|;2c|;412d42|;2c|;412d43|;2c|;422d43|
+emit A B C [| urn 2 [| sep - ]| sep , ]	78	412d41|;2c|;412d42|;2c|;412d43|;2c|;422d41|;2c|;422d42|;2c|;422d43|;2c|;432d41|;2c|;432d42|;2c|;432d43|
+emit A B C [| urn 2:5:2 -s [| sep - ]| sep , ]	78	412d41|;2c|;412d42|;2c|;412d43|;2c|;422d42|;2c|;422d43|;2c|;432d43|;2c|;412d412d412d41|;2c|;412d412d412d42|;2c|;412d412d412d43|;2c|;412d412d422d42|;2c|;412d412d422d43|;2c|;412d412d432d43|;2c|;412d422d422d42|;2c|;412d422d422d43|;2c|;412d422d432d43|;2c|;412d432d432d43|;2c|;422d422d422d42|;2c|;422d422d422d43|;2c|;422d422d432d43|;2c|;422d432d432d43|;2c|;432d432d432d43|
+emit A B C [| urn : -ks [| sep - ]| sep , ]	78	41|;2c|;42|;2c|;43|;2c|;412d42|;2c|;412d43|;2c|;422d41|;2c|;422d43|;2c|;432d41|;2c|;432d42|
+emit A B C D [| scope 1: | urn 2 -k [| sep - ]| sep , ]	78	41|;2c|;422d43|;2c|;422d44|;2c|;432d44|
+emit FOO BAR BAZ [| pop a | urn -ks [| sep - ]| put b a ]	78	4241522d42415a|a=b464f4f,b=b464f4f;42415a2d424152|a=b464f4f,b=b464f4f
+emit A B C [| urn 5 -k ]	78	
+emit ABDF AEC ABE [| chop 1 [| xfcc ]]	78	41|count=i3;42|count=i2;44|count=i1;46|count=i1;45|count=i2;43|count=i1
+emit ABDF AEC ABE [| chop 1 [| xfcc -r ]]	78	41|count=f1.0;42|count=f0.6666666666666666;44|count=f0.3333333333333333;46|count=f0.3333333333333333;45|count=f0.6666666666666666;43|count=f0.3333333333333333
+emit ABDF AEC ABE [| chop 1 [| xfcc t ]| iffc 1 ]	78	41|t=i3;42|t=i2;44|t=i1;46|t=i1;45|t=i2;43|t=i1
+emit ABDF AEC ABE [| chop 1 [| xfcc ]| put c count ]	78	41|c=i3,count=i3;42|c=i2,count=i2;44|c=i1,count=i1;46|c=i1,count=i1;45|c=i2,count=i2;43|c=i1,count=i1
+emit ABDF AEC ABE [| chop 1 [| dedup | xfcc -r t ]| iff t==1 ]	78	41|t=f1.0
+emit AAB AC [| chop 1 [| dedup -c | xfcc ]]	78	41|count=i3;42|count=i1;43|count=i1
+emit AB AC [| xfcc ]	78	4142|;4143|
+emit AB BA [| chop 1 [| chop 1 [| xfcc ]]]	78	41|count=i2;42|count=i2
+emit AB BA [| emit XY YZ [| chop 1 [| xfcc ]]]	78	58|count=i2;59|count=i4;5a|count=i2
+emit "" bar [| jamv v{index} ]	78	
+emit bar "" [| jamv v{index} ]	78	|v0=b626172,v1=b
+emit abc | pad 8 xy	78	6162637879787978|
+emit abc | pad 8 xyz	78	61626378797a7879|
+emit abc | pad -l 16 xyz	78	78797a78797a78797a78797a78616263|
+emit abc | pad -4	78	616263|
+emit a | iff -r size -eq 8	78	
+emit a | put x 1 | mvg ]	78	61|
+emit a [| put x 1 | mvg ]	78	61|x=i1
+emit a b c d [| group 2 ]	78	61|;62|;63|;64|
+emit a b [| iff 0 ]	78	
+emit a b [| iff index ]	78	62|
+emit a bb [| iff "size == 1" ]	78	61|
+emit a bb [| iff [1,5] -ct size ]	78	61|
+emit a bb [| iff c:: -eq a ]	78	61|
+emit a bb [| iff c:: -ne a ]	78	6262|
+emit a bb [| iff c:: -gt a ]	78	6262|
+emit a bb [| iff c:: -gt 5 ]	78	
+emit a bb [| iff -eq 1 ]	78	E
+emit a bb [| iff size -eq 1 -ne 2 ]	78	E
+emit a bb [| iff size -eq ]	78	E
+emit a bb [| iffc ]	78	E
+emit a bb [| swap size ]	78	E
+emit a bb [| swap A ]	78	E
+emit a bb [| cm -a -x ]	78	E
+emit a bb [| put t x | scan t=t+t ]	78	61|t=b7878;6262|t=b78787878
+emit a bb [| put s c:: | scan t=t+s ]	78	61|s=b61,t=b61;6262|s=b6262,t=b616262
+emit a bb ccc [| put k index | scope 0 | put k x | scope | sorted k ]	78	
+emit d c b a [| scope 0 2 | sorted -a ]	78	64|;63|;62|;61|
+emit d c b a [| scope 1 2 | sorted -a ]	78	64|;62|;63|;61|
+emit a bb a bb [| dedup (size,1) ]	78	61|;6262|
+emit a bb a bb [| dedup [size] ]	78	
+emit a b c [| put k index | scope 1 | put k zz | scope | max k ]	78	63|k=i2
+emit a b c [| put k index | scope 1 | put k zz | scope | min k ]	78	61|k=i0
+emit a b c [| put k index | scope 0 | put k zz | scope | max k ]	78	61|k=b7a7a
+emit 5 4 3 2 [| scope 1: | reduce t:var ]	78	35|;34|
+emit AB | transpose	78	41|;42|
+emit AB | urn 2	78	4142|;4142|
+emit a | groupby k	78	61|
+emit a | dedup	78	61|
+emit a | cm	78	61|size=i1
+emit a | scan t=t+1	78	61|t=i1
+emit a | reduce t:var	78	61|
+emit a | xfcc	78	61|
+emit a b [| put x 1 | rmv ]	78	61|;62|
+emit a b [| put x 1 [| mvg x ]]	78	61|x=i1;62|x=i1
+emit a b [| put x index [| mvg ]| put y x ]	78	61|x=i0,y=i0;62|x=i1,y=i1
+emit s [| put x 1 [| put y 2 [| mvg -t ]]| put z y ]	78	73|x=i1,y=i2,z=i2
+emit s [| put x 1 [| put y 2 [| mvg ]]| put z y ]	78	73|x=i1,y=i2,z=i2
+emit s [| put x 1 [| put y 2 [| mvg ]]]	78	73|x=i1,y=i2
+emit s t [| chop 1 [| put y 2 | mvg ]| put z y ]	78	73|y=i2,z=i2;74|y=i2,z=i2
+emit ABDF AEC ABE [| chop 1 [| xfcc ]]]	78	41|count=i3;42|count=i2;44|count=i1;46|count=i1;45|count=i2;43|count=i1
+emit ABDF AEC ABE [| chop 1 [| xfcc ]| sep - ]	78	41|count=i3;2d|count=i3;42|count=i2;2d|count=i2;44|count=i1;2d|count=i1;46|count=i1;2d|count=i1;45|count=i2;2d|count=i2;43|count=i1
+emit AB AC [| chop 1 [| put count 5 | xfcc ]]	78	41|count=i10;42|count=i5;43|count=i5
+emit AB AC [| chop 1 [| put count x | xfcc ]]	78	
+emit AB AC [| chop 1 [| scope 0 | xfcc ]]	78	41|count=i2;42|count=i1;43|count=i1
+emit a b c [| scope 0 | qb x ]	78	61|;62|;63|;78|
+emit a b c [| scope 1 | qf x ]	78	78|;61|;62|;63|
+emit foo bar [| jamv {{x}} ]	78	|
+emit foo bar [| jamv a{0}b ]	78	|abarb=b626172,afoob=b666f6f
+emit foo bar [| jamv k{index:02} ]	78	|k00=b666f6f,k01=b626172
+emit foo bar [| put q zz | jamv {q}{index} ]	78	|zz0=b666f6f,zz1=b626172
+emit foo bar [| cm sha1 | jamv {crc32} ]	78	|sha1=b30626565633762356561336630666462633935643064643437663363356263323735646138613333
+emit foo bar [| cm -E | jamv e{entropy} ]	78	|
+emit foo bar [| put q 1.5 | jamv e{q} ]	78	|
+emit foo bar [| put q [1,2] | jamv e{q} ]	78	|
+emit a b c d e f [| urn 2 -k [| sep ]| sep , ]	78	610a62|;2c|;610a63|;2c|;610a64|;2c|;610a65|;2c|;610a66|;2c|;620a63|;2c|;620a64|;2c|;620a65|;2c|;620a66|;2c|;630a64|;2c|;630a65|;2c|;630a66|;2c|;640a65|;2c|;640a66|;2c|;650a66|
+emit a b c d [| urn 3 -ks [| sep ]| sep , ]	78	610a620a63|;2c|;610a620a64|;2c|;610a630a62|;2c|;610a630a64|;2c|;610a640a62|;2c|;610a640a63|;2c|;620a610a63|;2c|;620a610a64|;2c|;620a630a61|;2c|;620a630a64|;2c|;620a640a61|;2c|;620a640a63|;2c|;630a610a62|;2c|;630a610a64|;2c|;630a620a61|;2c|;630a620a64|;2c|;630a640a61|;2c|;630a640a62|;2c|;640a610a62|;2c|;640a610a63|;2c|;640a620a61|;2c|;640a620a63|;2c|;640a630a61|;2c|;640a630a62|
+emit a b c d [| urn 3 -s [| sep ]| sep , ]	78	610a610a61|;2c|;610a610a62|;2c|;610a610a63|;2c|;610a610a64|;2c|;610a620a62|;2c|;610a620a63|;2c|;610a620a64|;2c|;610a630a63|;2c|;610a630a64|;2c|;610a640a64|;2c|;620a620a62|;2c|;620a620a63|;2c|;620a620a64|;2c|;620a630a63|;2c|;620a630a64|;2c|;620a640a64|;2c|;630a630a63|;2c|;630a630a64|;2c|;630a640a64|;2c|;640a640a64|
+emit a b [| urn 0:3 [| sep ]| sep , ]	78	61|;2c|;62|;2c|;610a61|;2c|;610a62|;2c|;620a61|;2c|;620a62|
+emit a b c [| group 0 ]	78	E
+emit a bb ccc [| iffs "" ]	78	61|;6262|;636363|
+emit a bb [| eat size ]	78	E
+emit a bb ccc dddd [| iffc 0:2 ]	78	61|;6262|
+emit a bb ccc dddd [| iffc 3: 1 ]	78	61|;636363|;64646464|
+emit a b a [| dedup -c | put q count ]	78	61|count=i2,q=i2;62|count=i1,q=i1
+emit b a c [| put q index | sorted -a | put r index ]	78	61|q=i1,r=i0;62|q=i0,r=i1;63|q=i2,r=i2
+emit a b c d e [| put q index | group 2 [| put r index ]]	78	61|q=i0,r=i0;62|q=i1,r=i1;63|q=i2,r=i0;64|q=i3,r=i1;65|q=i4,r=i0
+emit foo bar [| put q 4142 | jamv x{q:h}{index} ]	78	
+emit foo bar [| jamv {index:#x} ]	78	|
+emit foo bar [| jamv k{index:>3} ]	78	|
+emit foo bar [| jamv k{index:_<3}z ]	78	|k0__z=b666f6f,k1__z=b626172
+emit foo bar [| jamv k{index+10:x} ]	78	|ka=b666f6f,kb=b626172
+emit foo bar [| put q zz | jamv {q} ]	78	|zz=b626172
+emit foo bar [| put q zz | jamv k{q}{q} | put r q ]	78	|kzzzz=b626172,r=b71
+emit abcd [| iff size -ct 4 ]	78	61626364|
+emit abcd [| iff 4 -in size ]	78	61626364|
+emit aaa c bb [| max size+0 ]	78	6262|
+emit a b [| scope 1 | qb c:: ]	78	61|;62|;62|
+emit a b [| qf c:: ]	78	61|;61|;62|
+emit A B C [| urn -k 2 [| sep - ]]	78	41|;2d|;42|;41|;2d|;43|;42|;2d|;43|

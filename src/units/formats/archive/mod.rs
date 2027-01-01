@@ -1,0 +1,83 @@
+//! Units of `formats.archive`.
+
+pub mod ace;
+pub mod cab;
+pub mod chm;
+pub mod codecs;
+pub mod dmg;
+pub mod dmp;
+pub mod innopwd;
+pub mod iso;
+pub mod rar;
+pub mod seven;
+pub mod sim;
+pub mod sql;
+pub mod vhd;
+pub mod wim;
+pub mod xt;
+pub mod xt7z;
+pub mod xt_handles;
+pub mod xtace;
+pub mod xtasar;
+pub mod xtcab;
+pub mod xtchm;
+pub mod xtcpio;
+pub mod xtdmg;
+pub mod xtdmp;
+pub mod xtgz;
+pub mod xtiex;
+pub mod xtinno;
+pub mod xtiso;
+pub mod xtiss;
+pub mod xtmacho;
+pub mod xtmagtape;
+pub mod xtnode;
+pub mod xtnsis;
+pub mod xtnuitka;
+pub mod xtpyi;
+pub mod xtrar;
+pub mod xtrpa;
+pub mod xtsf;
+pub mod xtsim;
+pub mod xtsql;
+pub mod xttar;
+pub mod xtvhd;
+pub mod xtwim;
+pub mod xtzip;
+pub mod xtzpaq;
+pub mod zip;
+pub mod zpaq;
+
+crate::units::unit_entries! {
+    "innopwd" => innopwd::InnoPwd,
+    "xt" => xt::Xt,
+    "xt7z" => xt7z::Xt7z,
+    "xtace" => xtace::XtAce,
+    "xtasar" => xtasar::XtAsar,
+    "xtcab" => xtcab::XtCab,
+    "xtchm" => xtchm::XtChm,
+    "xtcpio" => xtcpio::XtCpio,
+    "xtdmg" => xtdmg::XtDmg,
+    "xtdmp" => xtdmp::XtDmp,
+    "xtgz" => xtgz::XtGz,
+    "xtiex" => xtiex::XtIex,
+    "xtinno" => xtinno::XtInno,
+    "xtiso" => xtiso::XtIso,
+    "xtiss" => xtiss::XtIss,
+    "xtmacho" => xtmacho::XtMachO,
+    "xtmagtape" => xtmagtape::XtMagtape,
+    "xtnode" => xtnode::XtNode,
+    "xtnsis" => xtnsis::XtNsis,
+    "xtnuitka" => xtnuitka::XtNuitka,
+    "xtpyi" => xtpyi::XtPyi,
+    "xtrar" => xtrar::XtRar,
+    "xtrpa" => xtrpa::XtRpa,
+    "xtsf" => xtsf::XtSf,
+    "xtsim" => xtsim::XtSim,
+    "xtsql" => xtsql::XtSql,
+    "xttar" => xttar::XtTar,
+    "xtvhd" => xtvhd::XtVhd,
+    "xtwim" => xtwim::XtWim,
+    "xtzip" => xtzip::XtZip,
+    "xtzpaq" => xtzpaq::XtZpaq,
+}

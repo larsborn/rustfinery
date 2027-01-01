@@ -1,0 +1,126 @@
+[package]
+name = "rustfinery"
+version = "0.1.0"
+edition = "2021"
+description = "A re-implementation of Binary Refinery in Rust"
+license = "BSD-3-Clause"
+
+[lib]
+name = "rustfinery"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rf"
+path = "src/bin/rf.rs"
+
+[dependencies]
+num-bigint = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"
+indexmap = "2"
+md-5 = "0.10"
+sha1 = "0.10"
+sha2 = "0.10"
+crc32fast = "1"
+ruzstd = "0.9"
+brotli = "9"
+miniz_oxide = "0.9"
+lzma-rust2 = "0.27"
+getrandom = "0.3"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+rmpv = "1"
+stringprep = "0.1"
+unicode-normalization = "0.1"
+digest = "0.10"
+md2 = "0.10"
+md4 = "0.10"
+ripemd = "0.1"
+sha3 = "0.10"
+blake2 = "0.10"
+sm3 = "0.4"
+cipher = "0.5"
+aes = "0.9"
+des = "0.9"
+blowfish = "0.10"
+cast5 = "0.12"
+rc2 = "0.9"
+camellia = "0.2"
+aria = "0.2"
+sm4 = "0.6"
+twofish = "0.8"
+magic-db = { version = "=0.7.2", optional = true }
+pure-magic = { version = "=0.5.2", optional = true }
+
+[features]
+# The magic database that the reference uses for the meta variables mime, ext and magic.
+magic = ["dep:magic-db", "dep:pure-magic"]
+default = [
+    "blockwise",
+    "compression",
+    "crypto-cipher",
+    "crypto-hash",
+    "crypto-keyderive",
+    "encoding",
+    "formats",
+    "formats-archive",
+    "formats-exe",
+    "formats-network",
+    "formats-office",
+    "formats-pe",
+    "formats-dotnet",
+    "magic",
+    "malware",
+    "meta",
+    "misc",
+    "pattern",
+    "scripting",
+    "scripting-bat",
+    "scripting-vba",
+    "scripting-php",
+    "scripting-au3",
+    "scripting-ps1",
+    "scripting-js",
+    "sinks",
+    "strings",
+]
+blockwise = []
+compression = []
+crypto-cipher = []
+crypto-hash = []
+crypto-keyderive = []
+encoding = []
+formats = ["misc", "decompile"]
+formats-archive = ["compression", "crypto-cipher", "crypto-hash", "formats-pe", "decompile"]
+# Port of decompyle3, uncompyle6 and spark_parser; implied by `formats` (pyc) and `formats-archive` (xtpyi).
+decompile = []
+disasm = []
+emulator = ["disasm"]
+formats-exe = ["disasm", "emulator", "smda"]
+formats-network = []
+formats-office = []
+formats-pe = []
+formats-dotnet = ["compression"]
+malware = []
+meta = []
+misc = []
+pattern = []
+scripting = []
+scripting-bat = []
+scripting-vba = []
+scripting-php = []
+scripting-au3 = []
+scripting-ps1 = []
+scripting-js = []
+sinks = ["disasm"]
+# Port of the parts of smda (function discovery on top of capstone) that the unit vmemref uses.
+smda = ["disasm"]
+strings = []
+
+[dev-dependencies]
+serde_json = "1"
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+lto = "thin"
