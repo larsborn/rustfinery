@@ -49,3 +49,23 @@ current spelling is recorded next to each published one.
   `offset` are the former names of `pf` and `start`.
 - `pf {key:h!}` (Flare-On 10 notebook cell 93, `pacfc7b5d46`): the same failure as
   `bugs/published2.md` 1, reached here after the Blowfish brute force finds the key.
+
+## 4. The `-h`/`--help` switch closes the output stream, so any later I/O raises `ValueError: I/O operation on closed file` (issue 105)
+
+What happens: the help action in `refinery/lib/argparser.py:81` prints the help text and then calls
+`parser.exit(0)`, which closes the standard streams. The `SystemExit` is caught upstream, so the
+process does not end there; the next write to stdout/stderr then raises `ValueError: I/O operation
+on closed file`. It affects every unit, not just the two pipelines that reached it
+(`emit -h`, catalog `p4e5c46076f`, which is the repro in binref/refinery issue 105; and
+`emit dlls/0000.dll | pemeta -tcH`, `pa64b485540`, where `-tcH` contains an `-h`).
+
+    >>> from refinery.units.blockwise.xor import xor
+    >>> try: xor.assemble('-h')
+    ... except SystemExit: pass
+    ... # help was printed, stream is now closed
+    >>> import sys; sys.stdout.write('')
+    ValueError: I/O operation on closed file.
+
+The port prints the help and exits cleanly (`rf emit -h` and `rf pemeta -tcH` both return 0 with no
+later I/O error), so these two published pipelines are driven as a reference-side bug the port does
+not reproduce rather than as equality vectors.

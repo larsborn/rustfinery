@@ -552,8 +552,8 @@ for _pid in ('p8d37c0b005', 'pbde4fe1a0c', 'p0a608896a6', 'pc4a5b94f36', 'p8030c
     by_id(_pid, files=packets, note='`lut` and `uid` are arguments of map/xor/aes, which read them as literal text; '
                                      'the stand-in traffic is encrypted for those literals')
 
-undriven('pa64b485540', 'pemeta of this refinery version has no option -H; the reference prints its help text and exits '
-         '(SystemExit 0), so there is no data output to record')
+# pa64b485540 and p4e5c46076f are driven in published_inputs4 as reference-bug-105 cases (the -h help
+# action raises in the reference, the port prints help and exits)
 
 
 # =================================================================================================
@@ -574,7 +574,6 @@ by_id('p4f878cd44c', files={'shellcode': x86_stack_strings()})
 # GitHub issues / pull requests / discussions
 
 by_id('paa84285bf5', input=b'harmless line\twith tab\nand "quotes" \\ backslash\x01\n')
-undriven('p4e5c46076f', '`emit -h` prints the help text and exits (SystemExit 0); there is no data output to record')
 
 
 def tar_files():

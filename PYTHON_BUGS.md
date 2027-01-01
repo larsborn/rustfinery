@@ -10,7 +10,7 @@ reproduction, the file and line, and a suggested fix.
 Unless a report says otherwise, Rustfinery reproduces the behaviour of the reference, so that
 both give the same output; each such place in the Rust code has a comment that points here.
 
-**677 defects** in 70 areas.
+**678 defects** in 70 areas.
 
 ## Core: argument parsing, expressions, frames, meta variables
 
@@ -944,13 +944,14 @@ both give the same output; each such place in the Rust code has a comment that p
 
 ## published3
 
-3 defects, details in [`bugs/published3.md`](bugs/published3.md).
+4 defects, details in [`bugs/published3.md`](bugs/published3.md).
 
 | Id | Summary |
 |----|---------|
 | [published3-1](bugs/published3.md#1-pestrip-and-every-unit-that-loads-a-pe-through-load_pe-fails-with-an-empty-valueerror-on-input-that-is-not-a-pe) | `pestrip` (and every unit that loads a PE through `load_pe`) fails with an empty `ValueError` on input that is not a PE |
 | [published3-2](bugs/published3.md#2-xtp-with-several-patterns-depends-on-the-hash-seed-known) | `xtp` with several patterns depends on the hash seed (known) |
 | [published3-3](bugs/published3.md#3-published-pipelines-that-the-current-refinery-no-longer-runs-as-written-documentation-drift) | Published pipelines that the current refinery no longer runs as written (documentation drift) |
+| [published3-4](bugs/published3.md#4-the--h--help-switch-closes-the-output-stream-so-any-later-io-raises-valueerror-io-operation-on-closed-file-issue-105) | The `-h`/`--help` switch closes the output stream, so any later I/O raises `ValueError: I/O operation on closed file` (issue 105) |
 
 ## pylib
 

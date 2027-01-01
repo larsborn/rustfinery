@@ -1010,3 +1010,18 @@ for _pid, _name in (('p0dd2f33b29', 'db20473361892bef8a3516b7017ea414790edd12ba2
 for _pid in ('pbce1fca91b', 'p73d5c3679e'):
     by_id(_pid, rewrite=ef_files(lambda: {'sample': inno_setup()}),
           note=_INNO_NOTE + '; ef replaced by emit (the path variable is only read by dump, which becomes nop)')
+
+
+# -------------------------------------------------------------------------------------------------
+# The -h / --help action closes the output stream (issue 105, temp/bugs/published3.md 4): the
+# reference raises (SystemExit in-process, ValueError on the command line), the Rust port prints the
+# help text and exits. These two published pipelines only reach the help action, so they are driven
+# as reference-bug cases and marked as known divergences in conformance/divergences.json.
+
+by_id('p4e5c46076f', input=b'',
+      note='reference-bug 105: `emit -h` triggers the help action, which the reference ends by raising; the port prints '
+           'help and exits (temp/bugs/published3.md 4)')
+by_id('pa64b485540', input=b'',
+      note='reference-bug 105: the -H in `pemeta -tcH` triggers the help action before the input matters; `emit '
+           'dlls/0000.dll` emits that literal as the benign input, the reference raises and the port prints help '
+           '(temp/bugs/published3.md 4)')
