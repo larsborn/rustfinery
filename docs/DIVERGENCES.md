@@ -59,6 +59,15 @@ correctness defect.
 - **64-bit cell coordinates** — a spreadsheet vector with a 21-digit row number; the port keeps
   coordinates in 64 bits rather than arbitrary precision.
 
+## Reproducing this
+
+`conformance/tools/verify_divergences.py` replays every listed divergence through the reference
+several times under different `PYTHONHASHSEED` values and classifies each as: the reference
+crashes, non-deterministic, hash-seed dependent, a pipeline/fixture entry, or stable-but-documented
+(its reason matching one of the categories above). It exits non-zero if any stable, error-free
+entry has no documented reason — the only shape a latent port bug could take. It currently reports
+all entries accounted for and none unaccounted.
+
 ## Summary
 
 Every known divergence is one of: impossible-to-reproduce nondeterminism or machine/environment
